@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Circular Text Spin</title>
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+  .circular-text:hover {
+  transform: scale(1.1);
+}
+
+    .circular-text {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
+    }
+
+    .circular-text span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0 0;
+      font-size: 1.2em;
+      white-space: pre;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="circular-text" id="circularText"></div>
+
+<script>
+  const text = " SPINNING CIRCULAR TEXT ";
+  const container = document.getElementById("circularText");
+
+  const radius = 80;
+  const chars = [...text];
+  const angleStep = 360 / chars.length;
+
+  chars.forEach((char, i) => {
+    const span = document.createElement("span");
+    const angle = i * angleStep;
+    const rad = (angle * Math.PI) / 180;
+    const x = radius * Math.cos(rad);
+    const y = radius * Math.sin(rad);
+
+    span.textContent = char;
+    span.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`;
+    container.appendChild(span);
+  });
+
+  // Hover speed change effect
+  container.addEventListener("mouseenter", () => {
+    container.style.animationDuration = "5s"; // speedUp
+  });
+
+  container.addEventListener("mouseleave", () => {
+    container.style.animationDuration = "20s"; // restore
+  });
+</script>
+
+</body>
+</html>
